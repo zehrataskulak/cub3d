@@ -11,26 +11,11 @@
 # include "gnl/get_next_line.h"
 # include "minilibx-linux/mlx.h"
 
-# define SIZE_X 600
-# define SIZE_Y 500
+# define SIZE_X 800
+# define SIZE_Y 600
 
-
-// typedef struct s_map
-// {
-//     int **map;
-//     int map_width;
-//     int map_height;
-// } t_map;
-
-// typedef struct s_player
-// {
-//     double  pos_x;     // Oyuncunun haritadaki X konumu (örn: 3.5)
-//     double  pos_y;     // Oyuncunun haritadaki Y konumu (örn: 3.5)
-//     double  dir_x;     // Bakış yönü X bileşeni
-//     double  dir_y;     // Bakış yönü Y bileşeni
-//     double  plane_x;   // Kamera düzlemi X bileşeni (FOV genişliği)
-//     double  plane_y;   // Kamera düzlemi Y bileşeni
-// }   t_player;
+#define PI 3.14159265359
+#define ANGLE 60
 
 
 typedef struct s_mapdata {
@@ -51,10 +36,18 @@ typedef struct s_mapdata {
     char    *tex_ea;        // Doğu (East) texture dosya yolu
 
     // RENKLER (HEX FORMATINDA)
+    //  haritada örneğin F 220,100,0 cinsinden verir. bunu hexadecimal forma dönüştür kagdass.
     int     floor_color;    // Zemin (Floor) rengi (Örn: 0xRRGGBB)
     int     ceiling_color;  // Tavan (Ceiling) rengi (Örn: 0xRRGGBB)
 } t_mapdata;
 
+
+typedef struct s_player {
+    double x_pstion;
+    double y_pstion;
+    double view_dir; // Oyuncunun baktığı yön (Radyan cinsinden)
+    double angle_rdn;   // Görüş alanı (Radyan cinsinden)
+} t_player;
 
 
 typedef struct s_vars
@@ -66,7 +59,7 @@ typedef struct s_vars
 	int		bpp;
 	int		line_len;
 	int		endian;
-    t_mapdata player;
+    t_player player;
     t_mapdata   map;
 } t_vars;
 
@@ -75,7 +68,10 @@ int	close_window_cross(t_vars *var);
 int	close_window_esc(int key, t_vars *var);
 void	window_settings(t_vars *var, int x_len, int y_len);
 void my_mlx_pixel_put(t_vars *var, int x, int y, int color);
+void	render_background(t_vars *var);
 void init_fake_data(t_mapdata *data);
+void init_player_angles(t_player *p, t_mapdata *data);
+
 
 
 #endif

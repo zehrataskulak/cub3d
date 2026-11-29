@@ -6,7 +6,7 @@ LIBFT_DIR = libft
 GNL_DIR = gnl
 MINILIBX_DIR = minilibx-linux
 
-SRCS = main.c window_settings.c utils.c init_player.c
+SRCS = main.c window_settings.c utils.c init_fake_data.c init_player.c
 OBJS = $(SRCS:.c=.o)
 
 all: libft gnl minilibx $(NAME)
